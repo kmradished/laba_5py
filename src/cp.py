@@ -6,11 +6,11 @@ def cp(op,fr, to):
     try:
         if os.path.isdir(fr):
             if op=='-r':
-                shutil.copytree(fr, to)
+                shutil.copytree(to, fr)
             else:
                 print(f"cp: не указан -r; пропускается каталог '{fr}'")
         else:
-            shutil.copy2(fr, to)
+            shutil.copy2(to, fr)
         lg(f'cp {fr} {to} {op}')
     except Exception as a:
         print(f'ОШИБКА: {a}')

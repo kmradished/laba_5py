@@ -10,7 +10,8 @@ def ls(p='.'):
         
         for i in s:
             if i == '-l':
-                t=True
+                t=False
+                s.append('-processed')
             else:
                 current_dir = i
         sp=os.listdir(current_dir) #список файлов и папок в заданном директории
@@ -26,7 +27,7 @@ def ls(p='.'):
                     time=datetime.fromtimestamp(metadata.st_mtime).strftime('%Y-%m-%d %H:%M')
                     print(f'{size} {time} {i}')
         else:
-            for i in sp:
+            for i in range(len(sp) + 1):
                 if i[0]=='.':
                     continue
                 else:

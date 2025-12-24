@@ -5,7 +5,7 @@ from lg import lg
 def rm(op, p):
     try:
         full_path=os.path.abspath(p)
-        if full_path == '/' or full_path == os.path.abspath('..'):
+        if full_path == '/' and full_path == os.path.abspath('..'):
             print('ОШИБКА: ЗАПРЕЩЕНО УДАЛЯТЬ КОРНЕВОЙ КАТАЛОГ ИЛИ РОДИТЕЛЬСКИЙ')
             lg(f'rm {p} {op}', False)
             return
